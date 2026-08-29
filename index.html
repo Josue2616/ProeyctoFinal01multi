@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Creative Center: organiza tus proyectos y cotizaciones.">
+  <title>Creative Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Creative Center, inicio">CREATIVE <span>CENTER</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menú</button>
+    <nav id="main-nav" class="main-nav" aria-label="Navegación principal">
+      <a class="nav-link active" href="#inicio">Inicio</a>
+      <a class="nav-link" href="#proyectos">Proyectos</a>
+      <a class="nav-link" href="#cotizaciones">Cotizaciones</a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Activar modo oscuro">◐ <span>Modo
+          oscuro</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero section-anchor">
+      <div class="hero-copy">
+        <p class="eyebrow">TU ESPACIO CREATIVO</p>
+        <h1>IDEAS GRANDES.<br>REALES.</h1>
+        <p class="hero-text">Organiza tus trabajos, comparte la inspiración y prepara cotizaciones claras desde un solo
+          lugar.</p>
+        <a class="button button-primary" href="#proyectos">Comenzar <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="sticker sticker-star">✦</div>
+        <div class="sticker sticker-smile">☺</div>
+        <div class="art-card art-card-one">CREA<br>algo<br>increíble</div>
+        <div class="art-card art-card-two">IDEAS<br>EN<br>MARCHA</div>
+        <div class="squiggle">〰</div>
+      </div>
+    </section>
+
+    <section id="proyectos" class="content-section section-anchor">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PORTAFOLIO</p>
+          <h2>Mis proyectos</h2>
+        </div>
+        <button class="button button-pink open-modal" type="button" data-modal="project-modal">+ Nuevo proyecto</button>
+      </div>
+      <div id="projects-container" class="cards-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="cotizaciones" class="content-section quote-section section-anchor">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PRESUPUESTOS</p>
+          <h2>Mis cotizaciones</h2>
+        </div>
+        <button class="button button-lime open-modal" type="button" data-modal="quote-modal">+ Nueva cotización</button>
+      </div>
+      <div id="quotes-container" class="cards-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>CREATIVE CENTER <span>·</span> Tus ideas, bien organizadas.</footer>
+
+  <div id="project-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-labelledby="project-modal-title">
+    <div class="modal-panel">
+      <button class="modal-close" type="button" aria-label="Cerrar">×</button>
+      <p class="eyebrow">PROYECTOS</p>
+      <h2 id="project-modal-title">Nuevo proyecto</h2>
+      <form id="project-form" novalidate>
+        <input id="project-id" type="hidden">
+        <label for="project-name">Nombre del proyecto <input id="project-name" name="name" type="text" maxlength="60"
+            required></label>
+        <label for="project-description">Descripción <textarea id="project-description" name="description"
+            maxlength="180" required></textarea></label>
+        <label for="project-image">Imagen por URL <input id="project-image" name="image" type="url"
+            placeholder="https://..." required></label>
+        <p class="form-error" aria-live="polite"></p>
+        <button class="button button-primary" type="submit">Guardar proyecto</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="quote-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-labelledby="quote-modal-title">
+    <div class="modal-panel">
+      <button class="modal-close" type="button" aria-label="Cerrar">×</button>
+      <p class="eyebrow">PRESUPUESTOS</p>
+      <h2 id="quote-modal-title">Nueva cotización</h2>
+      <form id="quote-form" novalidate>
+
+
+
+
+        <input id="quote-id" type="hidden">
+        <label for="quote-client">Cliente <input id="quote-client" name="client" type="text" maxlength="60"
+            required></label>
+        <label for="quote-service">Servicio <input id="quote-service" name="service" type="text" maxlength="80"
+            required></label>
+        <label for="quote-amount">Monto (USD) <input id="quote-amount" name="amount" type="number" min="0.01"
+            step="0.01" required></label>
+        <label for="quote-hours">
+          Horas de trabajo
+          <input id="quote-hours" type="number" min="1" required>
+        </label>
+
+        <label for="quote-hour-price">
+          Costo por hora
+          <input id="quote-hour-price" type="number" min="1" required>
+        </label>
+
+        <label for="quote-creativity">
+          Porcentaje de creatividad
+          <input id="quote-creativity" type="number" min="0" value="10" required>
+        </label>
+        <label for="quote-status">Estado <select id="quote-status" name="status">
+            <option value="Pendiente">Pendiente</option>
+            <option value="Aprobada">Aprobada</option>
+            <option value="Enviada">Enviada</option>
+          </select></label>
+        <p class="form-error" aria-live="polite"></p>
+        <button class="button button-primary" type="submit">Guardar cotización</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+    integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="js/navegacion.js"></script>
+</body>
+
+</html>
