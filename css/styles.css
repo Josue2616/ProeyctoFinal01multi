@@ -300,6 +300,12 @@ body {
   box-shadow: var(--shadow);
 }
 
+.project-card,
+.quote-card {
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+}
+
 .project-card {
   transition: transform 0.2s;
 }
@@ -564,6 +570,10 @@ body.dark-mode .quote-card,
 body.dark-mode .empty-state,
 body.dark-mode .modal-panel {
   background: #000000;
+  body.dark-mode .project-card,
+body.dark-mode .quote-card {
+  background: rgba(30, 30, 35, 0.35);
+}
 }
 
 body.dark-mode .icon-button {

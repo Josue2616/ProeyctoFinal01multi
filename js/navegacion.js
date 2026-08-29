@@ -312,10 +312,61 @@ $(document).ready(function () {
         $(".main-nav").toggleClass("is-open");
     });
 
+    //realglass
+    function ponerRealGlass() {
+
+  var hero = document.querySelector(".hero-art");
+
+  var cardsProyecto = document.querySelectorAll(".project-card");
+  var cardsCotizacion = document.querySelectorAll(".quote-card");
+
+  var glass = new RealGlass();
+
+  glass.init().then(function () {
+
+    if (hero) {
+      glass.apply(hero, {
+        frosting: 0.15,
+        glassOpacity: 0.12,
+        lightStrength: 2,
+        borderRadius: 20,
+        tintColor: [1, 0.56, 0.78],
+        tintStrength: 0.15
+      });
+    }
+
+    cardsProyecto.forEach(function (card) {
+      var glassCard = new RealGlass(glass);
+
+      glassCard.apply(card, {
+        frosting: 0.1,
+        glassOpacity: 0.1,
+        lightStrength: 1.5,
+        borderRadius: 18,
+        tintColor: [0.9, 0.98, 0.4],
+        tintStrength: 0.1
+      });
+    });
+
+    cardsCotizacion.forEach(function (card, button) {
+      var glassCard = new RealGlass(glass);
+
+      glassCard.apply(card, {
+        frosting: 0.1,
+        glassOpacity: 0.1,
+        lightStrength: 1.5,
+        borderRadius: 18,
+        tintColor: [1, 0.56, 0.78],
+        tintStrength: 0.1
+      });
+    });
+
+  });
+}
 
     // MOSTRAR TODO AL INICIAR
 
     mostrarProyectos();
     mostrarCotizaciones();
-
+    ponerRealGlass();
 });
