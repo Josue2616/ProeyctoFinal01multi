@@ -3,7 +3,7 @@
 :root {
   --ink: #191919;
   --paper: #fffdf7;
-  --pink: #ff8fc6;
+  --pink: #e94a00;
   --lime: #e6fa63;
   --yellow: #ffd84d;
   --muted: #5c5c5c;
@@ -563,7 +563,7 @@ body.dark-mode .project-card,
 body.dark-mode .quote-card,
 body.dark-mode .empty-state,
 body.dark-mode .modal-panel {
-  background: #2b2d31;
+  background: #000000;
 }
 
 body.dark-mode .icon-button {
@@ -646,4 +646,19 @@ body.dark-mode .icon-button:hover {
   .project-preview {
     height: 185px;
   }
+}
+
+body::after{
+    content: '';
+    position: absolute;
+    z-index: -1000;
+    width: 800px;
+    height: 800px;
+    bottom: 80px;
+    left: 30%;
+    background-color: var(--pink);
+    border-radius: 50%;
+    filter: blur(400px);
+    filter: brightness(30px);
+    
 }

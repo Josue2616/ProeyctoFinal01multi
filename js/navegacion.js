@@ -141,16 +141,14 @@ $(document).ready(function () {
         var descripcion = $("#project-description").val();
         var imagen = $("#project-image").val();
 
-        if (nombre === "" || descripcion === "" || imagen === "") {
-            $("#project-form .form-error").text("Completa todos los campos.");
+        if (nombre === "" || descripcion === "") {
+            $("#project-form .form-error").text("Completa el nombre y la descripción.");
             return;
         }
-
-        if (imagen.indexOf("http") !== 0) {
+        if (imagen !== "" && imagen.indexOf("http") !== 0) {
             $("#project-form .form-error").text("Escribe una URL válida para la imagen.");
             return;
         }
-
         var proyecto = {
             nombre: nombre,
             descripcion: descripcion,
